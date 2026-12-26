@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="13dp">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="9dp">
+
+        <LinearLayout
+            android:id="@+id/w_header_brand"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Folio"
+                android:src="@mipmap/ic_launcher" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:text="Folio"
+                android:textColor="#F4F4F5"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/w_btn_paste"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/widget_dark_btn"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="Paste"
+            android:textColor="#D4D4D8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_btn_new"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="@drawable/widget_gold_btn"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="+ Note"
+            android:textColor="#111113"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Interactive Mode Switcher (tap right on home screen!) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/widget_tabs_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="2dp">
+
+        <TextView
+            android:id="@+id/w_tab_notes"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_tab_on"
+            android:gravity="center"
+            android:text="Notes"
+            android:textColor="#F4F4F5"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_tab_tasks"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_tab_off"
+            android:gravity="center"
+            android:text="Tasks"
+            android:textColor="#9B9BA4"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_tab_sticky"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_tab_off"
+            android:gravity="center"
+            android:text="Sticky"
+            android:textColor="#9B9BA4"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_tab_clips"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_tab_off"
+            android:gravity="center"
+            android:text="Clips"
+            android:textColor="#9B9BA4"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ================= MODE 1: NOTES ================= -->
+    <LinearLayout
+        android:id="@+id/w_pane_notes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Latest clip mini-banner -->
+        <LinearLayout
+            android:id="@+id/w_clip_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="7dp"
+            android:background="@drawable/widget_item_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="7dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/w_clip_main"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingEnd="8dp">
+                <TextView android:id="@+id/w_clip_meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="CLIPBOARD" android:textColor="#9B9BA4" android:textSize="9sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_clip_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/w_clip_copy"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:background="@drawable/widget_dark_btn"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Copy"
+                android:textColor="#F4F4F5"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/w_notes_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="18dp" android:paddingBottom="18dp" android:text="Open Folio to sync your notes" android:textColor="#71717A" android:textSize="12sp" />
+
+        <LinearLayout android:id="@+id/w_note_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="5dp" android:paddingBottom="5dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:id="@+id/w_note_1_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="#F4F4F5" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_note_1_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="#71717A" android:textSize="10.5sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_note_1_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_note_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="5dp" android:paddingBottom="5dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:id="@+id/w_note_2_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="#F4F4F5" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_note_2_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="#71717A" android:textSize="10.5sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_note_2_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_note_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="5dp" android:paddingBottom="5dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:id="@+id/w_note_3_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="#F4F4F5" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_note_3_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="#71717A" android:textSize="10.5sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_note_3_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_note_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="5dp" android:paddingBottom="5dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:id="@+id/w_note_4_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="#F4F4F5" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_note_4_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="#71717A" android:textSize="10.5sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_note_4_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="11.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================= MODE 2: INTERACTIVE CHECKLIST CARDS ================= -->
+    <LinearLayout
+        android:id="@+id/w_pane_tasks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/w_tlist_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp">
+
+            <TextView
+                android:id="@+id/w_tlist_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="TODAY"
+                android:textColor="#D89B32"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_tlist_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:textColor="#71717A"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/w_tlist_prev"
+                android:layout_width="24dp"
+                android:layout_height="22dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/widget_dark_btn"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="#F4F4F5"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_tlist_next"
+                android:layout_width="24dp"
+                android:layout_height="22dp"
+                android:background="@drawable/widget_dark_btn"
+                android:gravity="center"
+                android:text="›"
+                android:textColor="#F4F4F5"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/w_tasks_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="18dp" android:paddingBottom="18dp" android:text="Tap To-Dos in Folio to create a checklist card" android:textColor="#71717A" android:textSize="12sp" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/w_task_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_task_1_chk" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/widget_check_off" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/w_task_1_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12.5sp" />
+                <TextView android:id="@+id/w_task_1_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#71717A" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_task_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_task_2_chk" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/widget_check_off" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/w_task_2_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12.5sp" />
+                <TextView android:id="@+id/w_task_2_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#71717A" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_task_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_task_3_chk" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/widget_check_off" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/w_task_3_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12.5sp" />
+                <TextView android:id="@+id/w_task_3_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#71717A" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_task_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_task_4_chk" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/widget_check_off" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/w_task_4_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12.5sp" />
+                <TextView android:id="@+id/w_task_4_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#71717A" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_task_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_task_5_chk" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/widget_check_off" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/w_task_5_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12.5sp" />
+                <TextView android:id="@+id/w_task_5_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#71717A" android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================= MODE 3: PINNED / STICKY NOTE CARD FLIPPER ================= -->
+    <LinearLayout
+        android:id="@+id/w_pane_sticky"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_item_bg"
+        android:orientation="vertical"
+        android:padding="11dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp">
+
+            <TextView
+                android:id="@+id/w_sticky_badge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="PINNED NOTE"
+                android:textColor="#D89B32"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_sticky_copy"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/widget_dark_btn"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Copy"
+                android:textColor="#D4D4D8"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_sticky_prev"
+                android:layout_width="24dp"
+                android:layout_height="22dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/widget_dark_btn"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="#F4F4F5"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_sticky_next"
+                android:layout_width="24dp"
+                android:layout_height="22dp"
+                android:background="@drawable/widget_dark_btn"
+                android:gravity="center"
+                android:text="›"
+                android:textColor="#F4F4F5"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/w_sticky_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Pin any note to keep it here"
+            android:textColor="#F4F4F5"
+            android:textSize="14.5sp"
+            android:textStyle="bold" />
+
+        <!-- Text preview (when note has no checklist) -->
+        <TextView
+            android:id="@+id/w_sticky_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:ellipsize="end"
+            android:lineSpacingMultiplier="1.25"
+            android:maxLines="6"
+            android:textColor="#B4B4BC"
+            android:textSize="12sp" />
+
+        <!-- Interactive checklist directly inside Sticky Note -->
+        <LinearLayout android:id="@+id/w_stask_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_stask_1_chk" android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/widget_check_off" />
+            <TextView android:id="@+id/w_stask_1_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="9dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/w_stask_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_stask_2_chk" android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/widget_check_off" />
+            <TextView android:id="@+id/w_stask_2_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="9dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/w_stask_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_stask_3_chk" android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/widget_check_off" />
+            <TextView android:id="@+id/w_stask_3_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="9dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/w_stask_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:id="@+id/w_stask_4_chk" android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/widget_check_off" />
+            <TextView android:id="@+id/w_stask_4_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="9dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================= MODE 4: LIVE CLIPBOARD DECK ================= -->
+    <LinearLayout
+        android:id="@+id/w_pane_clips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView android:id="@+id/w_clips_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="22dp" android:paddingBottom="22dp" android:text="Copy on laptop or tap Paste to sync clips here" android:textColor="#71717A" android:textSize="12sp" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/w_c_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:background="@drawable/widget_item_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="7dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:visibility="gone">
+            <LinearLayout android:id="@+id/w_c_1_main" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="8dp">
+                <TextView android:id="@+id/w_c_1_meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="9.5sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_c_1_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_c_1_copy" android:layout_width="wrap_content" android:layout_height="24dp" android:background="@drawable/widget_dark_btn" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Copy" android:textColor="#F4F4F5" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_c_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:background="@drawable/widget_item_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="7dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:visibility="gone">
+            <LinearLayout android:id="@+id/w_c_2_main" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="8dp">
+                <TextView android:id="@+id/w_c_2_meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="9.5sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_c_2_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_c_2_copy" android:layout_width="wrap_content" android:layout_height="24dp" android:background="@drawable/widget_dark_btn" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Copy" android:textColor="#F4F4F5" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_c_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:background="@drawable/widget_item_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="7dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:visibility="gone">
+            <LinearLayout android:id="@+id/w_c_3_main" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="8dp">
+                <TextView android:id="@+id/w_c_3_meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="9.5sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_c_3_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_c_3_copy" android:layout_width="wrap_content" android:layout_height="24dp" android:background="@drawable/widget_dark_btn" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Copy" android:textColor="#F4F4F5" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_c_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/widget_item_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="7dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:visibility="gone">
+            <LinearLayout android:id="@+id/w_c_4_main" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="8dp">
+                <TextView android:id="@+id/w_c_4_meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#9B9BA4" android:textSize="9.5sp" android:textStyle="bold" />
+                <TextView android:id="@+id/w_c_4_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textColor="#EDEDEF" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/w_c_4_copy" android:layout_width="wrap_content" android:layout_height="24dp" android:background="@drawable/widget_dark_btn" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Copy" android:textColor="#F4F4F5" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

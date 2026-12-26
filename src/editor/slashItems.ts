@@ -1,0 +1,43 @@
+import {
+  Type, Heading1, Heading2, Heading3, List, ListOrdered, ListChecks, ChevronRight, Table, Quote,
+  Lightbulb, Code, Minus, Image as ImageIcon, Paperclip, Link2, Camera,
+} from 'lucide-react'
+import type { SuggestItem } from './SuggestionList'
+import { insertFiles, pickFiles } from './extensions'
+
+export const slashItems: SuggestItem[] = [
+  { title: 'Text', subtitle: 'Plain paragraph', icon: Type, keywords: ['paragraph', 'body'],
+    run: (e, r) => e.chain().focus().deleteRange(r).setParagraph().run() },
+  { title: 'Title', subtitle: 'Large heading', icon: Heading1, keywords: ['h1', 'heading'],
+    run: (e, r) => e.chain().focus().deleteRange(r).setHeading({ level: 1 }).run() },
+  { title: 'Heading', subtitle: 'Section heading', icon: Heading2, keywords: ['h2'],
+    run: (e, r) => e.chain().focus().deleteRange(r).setHeading({ level: 2 }).run() },
+  { title: 'Subheading', icon: Heading3, keywords: ['h3'],
+    run: (e, r) => e.chain().focus().deleteRange(r).setHeading({ level: 3 }).run() },
+  { title: 'Checklist', subtitle: 'Track to-dos', icon: ListChecks, keywords: ['todo', 'task', 'check'],
+    run: (e, r) => e.chain().focus().deleteRange(r).toggleTaskList().run() },
+  { title: 'Bulleted list', icon: List, keywords: ['ul', 'bullet'],
+    run: (e, r) => e.chain().focus().deleteRange(r).toggleBulletList().run() },
+  { title: 'Numbered list', icon: ListOrdered, keywords: ['ol', 'number'],
+    run: (e, r) => e.chain().focus().deleteRange(r).toggleOrderedList().run() },
+  { title: 'Toggle', subtitle: 'Collapsible section', icon: ChevronRight, keywords: ['details', 'collapse', 'fold'],
+    run: (e, r) => e.chain().focus().deleteRange(r).setDetails().run() },
+  { title: 'Table', icon: Table, keywords: ['grid'],
+    run: (e, r) => e.chain().focus().deleteRange(r).insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
+  { title: 'Quote', icon: Quote, keywords: ['blockquote'],
+    run: (e, r) => e.chain().focus().deleteRange(r).toggleBlockquote().run() },
+  { title: 'Callout', subtitle: 'Highlighted box', icon: Lightbulb, keywords: ['note', 'info', 'tip'],
+    run: (e, r) => e.chain().focus().deleteRange(r).toggleCallout().run() },
+  { title: 'Code', icon: Code, keywords: ['monospace', 'snippet'],
+    run: (e, r) => e.chain().focus().deleteRange(r).toggleCodeBlock().run() },
+  { title: 'Divider', icon: Minus, keywords: ['hr', 'line', 'separator'],
+    run: (e, r) => e.chain().focus().deleteRange(r).setHorizontalRule().run() },
+  { title: 'Link to note', icon: Link2, keywords: ['link', 'wiki', '[['],
+    run: (e, r) => e.chain().focus().deleteRange(r).insertContent('[[').run() },
+  { title: 'Photo or image', icon: ImageIcon, keywords: ['picture', 'img'],
+    run: async (e, r) => { e.chain().focus().deleteRange(r).run(); insertFiles(e, await pickFiles('image/*')) } },
+  { title: 'Take photo', icon: Camera, keywords: ['camera', 'scan'],
+    run: async (e, r) => { e.chain().focus().deleteRange(r).run(); insertFiles(e, await pickFiles('image/*', true)) } },
+  { title: 'File', subtitle: 'Attach any file', icon: Paperclip, keywords: ['attach', 'pdf', 'upload'],
+    run: async (e, r) => { e.chain().focus().deleteRange(r).run(); insertFiles(e, await pickFiles()) } },
+]
